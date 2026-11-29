@@ -5,7 +5,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import { advisers, supportTeam, telHref } from '../../data/advisers';
 ---
 
-<Base title="Meet the team" description="Meet the YourSide team in Wellington: mortgage advisers Dan Bailey, Jorja, Callan and Bridie McKendry, and Client Services Team Lead Chanell Reynolds.">
+<Base title="Meet the team" description="Meet the YourSide team in Wellington: mortgage advisers Dan, Jorja, Callan and Bridie, and Client Services Team Lead Chanell.">
   <PageHero
     eyebrow="Our team"
     title="Real people in your corner."
@@ -21,7 +21,7 @@ import { advisers, supportTeam, telHref } from '../../data/advisers';
               <span class="portrait">
                 {a.photo ? <img src={a.photo} alt="" width="480" height="480" /> : <span class="letter" aria-hidden="true">{a.name[0]}</span>}
               </span>
-              <h2>{a.fullName}</h2>
+              <h2>{a.name}</h2>
               <span class="role">{a.role}{a.fspNumber && <span class="fsp"> · FSP{a.fspNumber}</span>}</span>
               <span class="spec">{a.specialties.join(', ')}</span>
             </a>

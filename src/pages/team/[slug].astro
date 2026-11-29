@@ -15,14 +15,14 @@ const showGaps = import.meta.env.DEV;
 ---
 
 <Base
-  title={`${adviser.fullName}, ${adviser.role}`}
-  description={`Talk to ${adviser.fullName}, a YourSide mortgage adviser in Wellington${adviser.fspNumber ? ` (FSP${adviser.fspNumber})` : ''}. Free, no-obligation home loan advice.`}
+  title={`${adviser.name}, ${adviser.role}`}
+  description={`Talk to ${adviser.name}, a YourSide mortgage adviser in Wellington${adviser.fspNumber ? ` (FSP${adviser.fspNumber})` : ''}. Free, no-obligation home loan advice.`}
 >
   <section class="profile-hero dark">
     <div class="wrap hero-grid">
       <div class="id">
         {adviser.photo
-          ? <img class="avatar" src={adviser.photo} alt={`Photo of ${adviser.fullName}`} width="220" height="220" />
+          ? <img class="avatar" src={adviser.photo} alt={`Photo of ${adviser.name}`} width="220" height="220" />
           : <span class="avatar initial" aria-hidden="true">{adviser.name[0]}</span>}
         <ul class="details">
           <li class="title">{adviser.role}{adviser.fspNumber && <span> · FSP{adviser.fspNumber}</span>}</li>
@@ -39,7 +39,7 @@ const showGaps = import.meta.env.DEV;
       </div>
       <div>
         <span class="eyebrow"><a href="/team/">Our team</a></span>
-        <h1>{adviser.fullName}</h1>
+        <h1>{adviser.name}</h1>
         <p class="role">{adviser.role}</p>
         <ul class="tags">{adviser.specialties.map((sp) => <li>{sp}</li>)}</ul>
       </div>

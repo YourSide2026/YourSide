@@ -153,7 +153,7 @@ const actions = [
               <span class="portrait">
                 {a.photo ? <img src={a.photo} alt="" width="480" height="480" loading="lazy" /> : <span class="letter" aria-hidden="true">{a.name[0]}</span>}
               </span>
-              <span class="who">{a.fullName}</span>
+              <span class="who">{a.name}</span>
               <span class="what">{a.role}</span>
             </a>
           </li>
@@ -186,7 +186,7 @@ const actions = [
         <p>Prefer to pick up the phone? Call an adviser directly.</p>
         <ul class="phones">
           {advisers.filter((a) => a.phone).map((a) => (
-            <li><a href={`/team/${a.slug}/`}>{a.fullName}</a><a class="tel" href={telHref(a.phone!)}>{a.phone}</a></li>
+            <li><a href={`/team/${a.slug}/`}>{a.name}</a><a class="tel" href={telHref(a.phone!)}>{a.phone}</a></li>
           ))}
         </ul>
       </div>

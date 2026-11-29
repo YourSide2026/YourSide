@@ -5,7 +5,6 @@
 export type Adviser = {
   slug: string;
   name: string; // first name, used in buttons like "Talk to Dan"
-  fullName: string;
   role: string;
   fspNumber: string | null; // Financial Service Providers Register number, digits only
   phone: string | null;
@@ -20,7 +19,6 @@ export const advisers: Adviser[] = [
   {
     slug: 'dan',
     name: 'Dan',
-    fullName: 'Dan Bailey',
     role: 'Mortgage Adviser',
     fspNumber: '738551',
     phone: '027 534 8052',
@@ -37,7 +35,6 @@ export const advisers: Adviser[] = [
   {
     slug: 'jorja',
     name: 'Jorja',
-    fullName: 'Jorja',
     role: 'Mortgage Adviser',
     fspNumber: '526546',
     phone: '027 417 1748',
@@ -54,7 +51,6 @@ export const advisers: Adviser[] = [
   {
     slug: 'callan',
     name: 'Callan',
-    fullName: 'Callan',
     role: 'Mortgage Adviser',
     fspNumber: '1001511',
     phone: '027 507 5668',
@@ -70,14 +66,13 @@ export const advisers: Adviser[] = [
   {
     slug: 'bridie',
     name: 'Bridie',
-    fullName: 'Bridie McKendry',
     role: 'Mortgage Adviser',
     fspNumber: '526546',
     phone: '027 304 4410',
     email: null,
     disclosureUrl: null,
     bio: [
-      'Hi, I’m Bridie McKendry, a Mortgage Adviser with YourSide. I’ve been in the industry coming up to 20 years and love what I do: helping everyday Kiwis make smart, confident decisions about home ownership.',
+      'Hi, I’m Bridie, a Mortgage Adviser with YourSide. I’ve been in the industry coming up to 20 years and love what I do: helping everyday Kiwis make smart, confident decisions about home ownership.',
       'I take a down-to-earth, practical approach and aim to make the process simple, stress-free, and maybe even a little exciting, especially for first home buyers. As a mum of two (and two lively dogs), I understand how important it is to find the right home for your family.',
       'Outside of work, you’ll usually find me at the beach, out on a bush walk over the weekend, or spending time with my girls. Whether you’re buying your first home, refinancing or investing, I’m here to guide you every step of the way.',
     ],
@@ -97,7 +92,7 @@ export type TeamMember = {
 
 export const supportTeam: TeamMember[] = [
   {
-    name: 'Chanell Reynolds',
+    name: 'Chanell',
     role: 'Client Services Manager Team Lead',
     phone: '027 330 0100',
     email: null,
