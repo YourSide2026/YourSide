@@ -49,7 +49,7 @@ export const advisers: Adviser[] = [
       'In this challenging housing and lending market, let me be your lending expert, helping you navigate your journey, the banks and the process.',
     ],
     specialties: ['First home buyers', 'Next home buyers', 'Residential investment', 'Restructuring'],
-    photo: null,
+    photo: '/team/jorja.webp',
   },
   {
     slug: 'callan',
@@ -65,7 +65,7 @@ export const advisers: Adviser[] = [
       'Over the last 12 years I have worked for one of the main banks as a Relationship Manager across Business Banking, Commercial Banking and most recently Property Finance.',
     ],
     specialties: ['First & next homes', 'Investment property', 'Commercial property', 'Property portfolios'],
-    photo: null,
+    photo: '/team/callan.webp',
   },
   {
     slug: 'bridie',
@@ -82,7 +82,7 @@ export const advisers: Adviser[] = [
       'Outside of work, you’ll usually find me at the beach, out on a bush walk over the weekend, or spending time with my girls. Whether you’re buying your first home, refinancing or investing, I’m here to guide you every step of the way.',
     ],
     specialties: ['First home buyers', 'Refinancing', 'Investment'],
-    photo: null,
+    photo: '/team/bridie-mckendry.webp',
   },
 ];
 
@@ -101,7 +101,7 @@ export const supportTeam: TeamMember[] = [
     role: 'Client Services Manager Team Lead',
     phone: '027 330 0100',
     email: null,
-    photo: null,
+    photo: '/team/chanell-reynolds.webp',
   },
 ];
 
