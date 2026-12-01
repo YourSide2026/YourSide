@@ -14,7 +14,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Keep thank-you style pages out of Google
-      filter: (page) => !/\/(thank-you|subscribed|results-sent)\/$/.test(page) && !page.includes('/check/'),
+      filter: (page) => !/\/(thank-you|subscribed|results-sent|moneyhub)\/$/.test(page) && !page.includes('/check/'),
     }),
   ],
 });

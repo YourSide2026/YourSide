@@ -1,0 +1,450 @@
+---
+// Landing page for readers referred from MoneyHub (moneyhub.co.nz). They arrive from many
+// different mortgage articles, so the page speaks to no single product: it turns reading into
+// a short, no-pressure intro with an adviser.
+//
+// Link to it as https://yourside.co.nz/moneyhub/ and add UTM tags so you can see which MoneyHub
+// page each lead came from, e.g. /moneyhub/?utm_source=moneyhub&utm_medium=referral&utm_content=first-home-guide
+// You can also pre-select a topic with ?topic=first | refix | next | invest | business
+//
+// Netlify Forms name: "moneyhub-intro". Leads arrive in Netlify with the topic, timing, and the
+// page / UTM details they came from.
+import Base from '../layouts/Base.astro';
+import { advisers } from '../data/advisers';
+import { existsSync } from 'node:fs';
+
+// MoneyHub logo: drop the official file into public/partners/ as moneyhub-logo.svg (or .png)
+// and it appears at the top of the page. Until then the plain welcome line shows.
+const partnerLogo = ['svg', 'png', 'webp'].map((ext) => `/partners/moneyhub-logo.${ext}`).find((f) => existsSync(`public${f}`));
+
+const topics = [
+  { value: 'first', label: 'Buying my first home', look: 'Deposit, KiwiSaver, First Home Grant eligibility and which lenders suit your situation.' },
+  { value: 'refix', label: 'Refixing or switching lender', look: 'Whether your current rate and structure still fit, and whether moving lender is worth the cost.' },
+  { value: 'next', label: 'Buying my next home', look: 'Bridging, selling first or buying first, and how to carry equity across cleanly.' },
+  { value: 'invest', label: 'Investment property', look: 'Deposit rules, how lenders view rental income, and structuring for more than one property.' },
+  { value: 'business', label: 'Self-employed or business lending', look: 'How lenders read your financials, and which ones are more flexible with them.' },
+  { value: 'other', label: 'Something else, or not sure yet', look: 'Building, renovating, debt consolidation, or just a second opinion on what you’ve read.' },
+];
+
+const timings = ['In the next 3 months', 'In 3 to 12 months', 'Just researching for now'];
+
+const faqs = [
+  { q: 'Does it cost anything?', a: 'For most people, no. Lenders pay us a commission when a loan settles, so our advice usually costs you nothing. If a fee could ever apply to your situation, we’ll tell you upfront, before you commit to anything.' },
+  { q: 'Will talking to you affect my credit score?', a: 'No. An intro chat involves no credit check and no application. Nothing goes to a lender unless you decide to go ahead.' },
+  { q: 'Do I need to have found a property first?', a: 'Not at all. Many people talk to us months before they start looking. Knowing what you can borrow early makes the search less stressful.' },
+  { q: 'My bank has already offered me a rate. Is it still worth a chat?', a: 'Often, yes. Banks will usually only show you their own options. We can tell you how that offer sits against what other lenders are doing, and sometimes use that to get your bank to sharpen its offer.' },
+  { q: 'You’re in Wellington. Can you help if I’m not?', a: 'Yes. We work with clients right across New Zealand by phone and video, and in person around Wellington.' },
+];
+---
+
+<Base
+  title="Talk it through with a mortgage adviser"
+  description="Read about mortgages on MoneyHub? Turn your research into a plan with a short, free, no-obligation chat with a YourSide mortgage adviser."
+  minimal
+  noindex
+>
+  <section class="mh-hero">
+    <div class="wrap mh-grid">
+      <div class="mh-copy">
+        {partnerLogo ? (
+          <p class="partner">
+            <img src={partnerLogo} alt="MoneyHub" width="115" height="28" />
+            <span class="sep" aria-hidden="true"></span>
+            <span>Welcome, MoneyHub readers</span>
+          </p>
+        ) : (
+          <p class="hello"><span class="dot" aria-hidden="true"></span>Welcome, MoneyHub readers</p>
+        )}
+        <h1>You’ve done the reading. Let’s make it about you.</h1>
+        <p class="lede">
+          Articles explain how mortgages work. A conversation works out what that means for your income, your deposit
+          and your timing. Tell us a little and one of our advisers will give you a call. It’s free, there’s no
+          obligation and there’s no credit check.
+        </p>
+        <p class="context" data-context hidden></p>
+
+        <div class="proof">
+          <ul class="badges" aria-label="Awards">
+            <li><img src="/awards/moneyhub-2026.svg" alt="MoneyHub 2026 Favourite Nationwide Mortgage Adviser, Editor’s Choice" width="64" height="64" /></li>
+            <li><img src="/awards/moneyhub-2025.svg" alt="MoneyHub 2025 Favourite Nationwide Mortgage Adviser, Editor’s Choice" width="64" height="64" /></li>
+          </ul>
+          <p>Named MoneyHub’s Favourite Nationwide Mortgage Adviser, Editor’s Choice, in 2025 and 2026.</p>
+        </div>
+      </div>
+
+      <div class="intro card" id="intro">
+        <form
+          name="moneyhub-intro"
+          method="POST"
+          action="/thank-you/"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          data-intro
+          novalidate
+        >
+          <input type="hidden" name="form-name" value="moneyhub-intro" />
+          <input type="hidden" name="source" value="MoneyHub landing page" />
+          <input type="hidden" name="referrer" value="" data-meta="referrer" />
+          <input type="hidden" name="utm_source" value="" data-meta="utm_source" />
+          <input type="hidden" name="utm_medium" value="" data-meta="utm_medium" />
+          <input type="hidden" name="utm_campaign" value="" data-meta="utm_campaign" />
+          <input type="hidden" name="utm_content" value="" data-meta="utm_content" />
+          <input type="hidden" name="utm_term" value="" data-meta="utm_term" />
+          <p class="visually-hidden"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+          <div class="stage" data-stage="1">
+            <p class="step" data-step-label>Step 1 of 2</p>
+            <fieldset class="choice">
+              <legend>What are you looking into?</legend>
+              <div class="options">
+                {topics.map((t) => (
+                  <label><input type="radio" name="topic" value={t.label} data-key={t.value} /><span>{t.label}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset class="choice timing">
+              <legend>When might you need the money?</legend>
+              <div class="options options--row">
+                {timings.map((t, i) => (
+                  <label><input type="radio" name="timing" value={t} checked={i === 2} /><span>{t}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <button type="button" class="btn next" data-next>Continue</button>
+          </div>
+
+          <div class="stage" data-stage="2">
+            <p class="step"><button type="button" class="back" data-back>← Back</button><span data-step-label>Step 2 of 2</span></p>
+            <p class="lead-in" data-lead-in>Who should we ask for?</p>
+            <div class="field">
+              <label for="mh-name">First name</label>
+              <input id="mh-name" type="text" name="name" autocomplete="given-name" required />
+            </div>
+            <div class="two">
+              <div class="field">
+                <label for="mh-phone">Phone</label>
+                <input id="mh-phone" type="tel" name="phone" autocomplete="tel" />
+              </div>
+              <div class="field">
+                <label for="mh-email">Email</label>
+                <input id="mh-email" type="email" name="email" autocomplete="email" />
+              </div>
+            </div>
+            <p class="hint">Phone or email, whichever you prefer.</p>
+            <div class="field">
+              <label for="mh-note">Anything you’d like us to look at? <span class="hint">(optional)</span></label>
+              <textarea id="mh-note" name="message" rows="2" placeholder="For example: my fixed rate ends in March"></textarea>
+            </div>
+            <label class="checkbox">
+              <input type="checkbox" name="consent" value="yes" required />
+              <span>I agree to YourSide contacting me about my enquiry, as set out in the <a href="/privacy/">privacy policy</a>.</span>
+            </label>
+            <p class="error" role="alert" data-error hidden></p>
+            <button class="btn submit" type="submit">Request my intro call</button>
+            <p class="after">We’ll be in touch within one working day. No paperwork at this stage.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="title">What an intro looks like</h2>
+      <ol class="steps">
+        <li>
+          <span class="num">1</span>
+          <h3>You tell us a little</h3>
+          <p>The two questions above, and how to reach you. That’s it for now.</p>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <h3>An adviser calls you</h3>
+          <p>A relaxed 15 minutes or so. We’ll ask about your plans, answer what you’ve been reading about and tell you honestly where you stand.</p>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <h3>You decide what’s next</h3>
+          <p>If it makes sense, we’ll compare lenders and do the legwork. If not, you’ll leave with clearer next steps. Either way, it’s your call.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap helps">
+      <div>
+        <h2 class="title">Wherever your reading has taken you</h2>
+        <p class="side">Here’s what we’d typically look at with you. Pick one to start your intro.</p>
+      </div>
+      <ul class="rows">
+        {topics.map((t) => (
+          <li>
+            <button type="button" data-pick={t.value}>
+              <span class="row-title">{t.label}</span>
+              <span class="row-text">{t.look}</span>
+              <span class="row-go" aria-hidden="true">Start here →</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap why">
+      <h2 class="title">Why talk to an adviser at all?</h2>
+      <div class="points">
+        <div><h3>One conversation, many lenders</h3><p>Instead of approaching banks one by one, we compare options across lenders for you.</p></div>
+        <div><h3>We know how lenders think</h3><p>Each bank assesses income, deposits and expenses differently. Knowing those rules early can change the answer you get.</p></div>
+        <div><h3>On your side, by law</h3><p>New Zealand financial advisers must put your interests first. We work for you, not the bank.</p></div>
+        <div><h3>Still there at refix time</h3><p>When your fixed term ends, we review it with you, so you’re not left to take whatever rate turns up.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="people-head">
+        <h2 class="title">The people you’d be talking to</h2>
+        <p class="side">Based in Wellington and helping clients across New Zealand, in person, by phone or online.</p>
+      </div>
+      <ul class="people">
+        {advisers.map((a) => (
+          <li>
+            <span class="photo">{a.photo ? <img src={a.photo} alt="" width="480" height="480" loading="lazy" /> : <span class="letter" aria-hidden="true">{a.name[0]}</span>}</span>
+            <span class="who">{a.name}</span>
+            <span class="role">{a.role}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap faq">
+      <h2 class="title">Questions people ask first</h2>
+      <div class="qs">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap close-inner">
+      <h2>Ready when you are.</h2>
+      <a class="btn btn--light" href="#intro" data-to-form>Start your intro</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { track } from '../scripts/calc';
+
+  const form = document.querySelector<HTMLFormElement>('[data-intro]')!;
+  const card = form.closest<HTMLElement>('.intro')!;
+  const stages = [...form.querySelectorAll<HTMLElement>('[data-stage]')];
+  const error = form.querySelector<HTMLElement>('[data-error]')!;
+  const leadIn = form.querySelector<HTMLElement>('[data-lead-in]')!;
+  const context = document.querySelector<HTMLElement>('[data-context]')!;
+  const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  card.classList.add('js');
+
+  // Where they came from: kept with the lead so you can see which MoneyHub page sent them
+  const params = new URLSearchParams(location.search);
+  form.querySelectorAll<HTMLInputElement>('[data-meta]').forEach((input) => {
+    const key = input.dataset.meta!;
+    input.value = key === 'referrer' ? document.referrer.slice(0, 300) : (params.get(key) ?? '').slice(0, 120);
+  });
+
+  // Gently match the topic to what they were reading, if we can tell
+  const hints: [RegExp, string, string][] = [
+    [/first[-_ ]?home|kiwisaver|deposit|grant|first[-_ ]?buyer/i, 'first', 'Reading up on buying your first home?'],
+    [/refinanc|refix|re-fix|switch|cash[-_ ]?back|break[-_ ]?fee|fixed|floating|rate/i, 'refix', 'Weighing up rates, refixing or switching?'],
+    [/invest|rental|landlord|property[-_ ]?portfolio/i, 'invest', 'Looking into investment property?'],
+    [/self[-_ ]?employ|business|contractor/i, 'business', 'Self-employed or looking at business lending?'],
+    [/upgrad|next[-_ ]?home|bridging|moving/i, 'next', 'Planning your next move?'],
+  ];
+  const signal = [params.get('topic'), params.get('utm_content'), params.get('utm_term'), params.get('utm_campaign'), document.referrer].join(' ');
+  const direct = ['first', 'refix', 'next', 'invest', 'business', 'other'].includes(params.get('topic') ?? '') ? params.get('topic') : null;
+  const match = direct ? hints.find((h) => h[1] === direct) ?? [null, direct, ''] : hints.find((h) => h[0].test(signal));
+  if (match) {
+    select(match[1] as string, false);
+    if (match[2]) { context.textContent = `${match[2]} You’re in the right place.`; context.hidden = false; }
+  }
+
+  function select(key: string, announce = true) {
+    const input = form.querySelector<HTMLInputElement>(`input[name="topic"][data-key="${key}"]`);
+    if (!input) return;
+    input.checked = true;
+    if (announce) track('moneyhub_topic', { topic: key });
+  }
+
+  function show(n: number) {
+    stages.forEach((s) => (s.hidden = s.dataset.stage !== String(n)));
+    error.hidden = true;
+  }
+  show(1);
+
+  form.querySelector('[data-next]')!.addEventListener('click', () => {
+    const topic = form.querySelector<HTMLInputElement>('input[name="topic"]:checked');
+    if (!topic) {
+      error.textContent = 'Pick the option closest to what you’re looking into. “Not sure yet” is fine too.';
+      error.hidden = false;
+      stages[0].append(error);
+      return;
+    }
+    stages[1].insertBefore(error, stages[1].querySelector('.submit'));
+    leadIn.textContent = topic.dataset.key === 'other' ? 'No problem, we’ll start with a general chat. Who should we ask for?' : 'Thanks. Last step: who should we ask for?';
+    show(2);
+    field('name').focus();
+    track('moneyhub_step2', { topic: topic.dataset.key! });
+  });
+  form.querySelector('[data-back]')!.addEventListener('click', () => show(1));
+
+  // "Start here" rows and the closing button jump to the form with the topic chosen
+  document.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) =>
+    b.addEventListener('click', () => {
+      select(b.dataset.pick!);
+      show(1);
+      card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+    }),
+  );
+
+  form.addEventListener('submit', (e) => {
+    const problems: string[] = [];
+    if (!field('name').value.trim()) problems.push('your first name');
+    if (!field('phone').value.trim() && !field('email').value.trim()) problems.push('a phone number or email');
+    else if (field('email').value.trim() && !field('email').checkValidity()) problems.push('a valid email');
+    if (!field('consent').checked) problems.push('your OK for us to contact you');
+    if (problems.length) {
+      e.preventDefault();
+      error.textContent = `Please add ${problems.join(', ')}.`;
+      error.hidden = false;
+      return;
+    }
+    const topic = form.querySelector<HTMLInputElement>('input[name="topic"]:checked');
+    track('lead_submitted', { form: 'moneyhub-intro', topic: topic?.dataset.key ?? 'none', utm_content: params.get('utm_content') ?? '' });
+  });
+</script>
+
+<style>
+  .mh-hero { background: var(--paper); border-bottom: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .mh-grid { display: grid; grid-template-columns: 1fr minmax(0, 30rem); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .hello { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.95rem; font-weight: 500; color: var(--purple); margin-bottom: 1.5rem; }
+  .partner { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.75rem; font-size: 0.95rem; font-weight: 500; color: var(--purple); }
+  .partner img { height: 28px; width: auto; display: block; }
+  .partner .sep { width: 1px; align-self: stretch; background: var(--line); }
+  .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ultraviolet); }
+  .mh-copy h1 { font-size: clamp(2.4rem, 5vw, 4rem); max-width: 13ch; margin-bottom: 1.5rem; }
+  .lede { font-size: 1.15rem; line-height: 1.65; color: var(--slate); max-width: 34rem; margin: 0; }
+  .context { margin: 1.25rem 0 0; font-weight: 500; color: var(--ultraviolet); }
+  .proof { display: flex; align-items: center; gap: 1.25rem; margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 34rem; }
+  .badges { list-style: none; padding: 0; margin: 0; display: flex; gap: 0.6rem; flex-shrink: 0; }
+  .badges img { width: 64px; height: 64px; display: block; }
+  .proof p { margin: 0; font-size: 0.92rem; color: var(--slate-muted); }
+
+  .intro { background: #fff; border: 1px solid var(--line); padding: clamp(1.5rem, 3.5vw, 2.25rem); scroll-margin-top: 2rem; }
+  .intro.flash { animation: flash 1.2s ease-out; }
+  @keyframes flash { 0% { box-shadow: 0 0 0 3px var(--ultraviolet); } 100% { box-shadow: 0 0 0 3px transparent; } }
+  /* Without JavaScript both stages show as one form */
+  .intro:not(.js) .step, .intro:not(.js) .next { display: none; }
+  .step { display: flex; gap: 1rem; align-items: center; font-size: 0.88rem; color: var(--slate-muted); margin: 0 0 0.75rem; }
+  .back { background: none; border: 0; padding: 0; font: 500 0.88rem var(--font-body); color: var(--slate-muted); cursor: pointer; }
+  .back:hover { color: var(--ultraviolet); }
+  .choice { border: 0; padding: 0; margin: 0 0 1.25rem; }
+  .choice legend { font: 500 1.35rem/1.25 var(--font-title); letter-spacing: -0.015em; color: var(--purple); margin-bottom: 0.9rem; }
+  .timing legend { font-size: 1.05rem; }
+  .options { display: grid; gap: 0.5rem; }
+  .options--row { grid-template-columns: repeat(3, 1fr); }
+  .options label { position: relative; cursor: pointer; }
+  .options input { position: absolute; opacity: 0; }
+  .options span {
+    display: block; height: 100%; padding: 0.68rem 1rem; border: 1px solid #cdc4cb; border-radius: var(--radius-sm);
+    font-weight: 500; color: var(--purple); transition: border-color 0.15s, background 0.15s;
+  }
+  .options--row span { padding: 0.65rem 0.7rem; font-size: 0.88rem; text-align: center; display: grid; place-items: center; }
+  .options label:hover span { border-color: var(--ultraviolet); }
+  .options input:checked + span { background: var(--purple); border-color: var(--purple); color: #fff; }
+  .options input:focus-visible + span { outline: 3px solid var(--ultraviolet); outline-offset: 2px; }
+  .next, .submit { width: 100%; }
+  .lead-in { font: 500 1.25rem/1.3 var(--font-title); color: var(--purple); margin: 0 0 1rem; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .two .field { margin-bottom: 0.25rem; }
+  .hint { font-size: 0.82rem; color: var(--slate-muted); margin: 0 0 1rem; font-weight: 400; }
+  textarea { min-height: 0; }
+  .checkbox { margin: 0.25rem 0 1rem; }
+  .error { background: #fdecef; color: #8a1630; border-radius: var(--radius-sm); padding: 0.6rem 0.8rem; font-size: 0.9rem; margin: 0 0 1rem; }
+  .after { font-size: 0.85rem; color: var(--slate-muted); margin: 0.9rem 0 0; text-align: center; }
+
+  .title { font-size: clamp(1.8rem, 3.2vw, 2.5rem); margin-bottom: 2rem; }
+  .side { color: var(--slate-muted); max-width: 26rem; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .steps li { border-top: 1px solid var(--purple); padding-top: 1.25rem; }
+  .num { display: block; font: 500 0.95rem var(--font-title); color: var(--ultraviolet); margin-bottom: 0.75rem; }
+  .steps h3, .points h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .steps p, .points p { color: var(--slate-muted); margin: 0; }
+
+  .helps { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 6vw, 5rem); }
+  .rows { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .rows li { border-bottom: 1px solid var(--line); }
+  .rows button {
+    width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1.5rem; text-align: left; align-items: center;
+    background: none; border: 0; padding: 1.3rem 0.25rem; cursor: pointer; font: inherit; color: var(--slate);
+  }
+  .row-title { font: 500 1.2rem/1.3 var(--font-title); color: var(--purple); }
+  .row-text { grid-column: 1; color: var(--slate-muted); font-size: 0.95rem; }
+  .row-go { grid-column: 2; grid-row: 1 / span 2; font-weight: 500; color: var(--ultraviolet); opacity: 0; transform: translateX(-6px); transition: opacity 0.2s, transform 0.2s; white-space: nowrap; }
+  .rows button:hover .row-title { color: var(--ultraviolet); }
+  .rows button:hover .row-go, .rows button:focus-visible .row-go { opacity: 1; transform: none; }
+
+  .points { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .points > div { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+
+  .people-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem 3rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .people-head .title { margin: 0; }
+  .people-head .side { margin: 0; }
+  .people { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .people li { display: grid; gap: 0.15rem; }
+  .photo { display: block; aspect-ratio: 1; background: var(--purple); border-radius: var(--radius-sm); overflow: hidden; position: relative; margin-bottom: 0.75rem; }
+  .photo img { position: absolute; bottom: 0; left: 50%; width: 108%; max-width: none; transform: translateX(-50%); }
+  .letter { position: absolute; inset: 0; display: grid; place-items: center; font: 500 4rem/1 var(--font-title); color: var(--uv-light); }
+  .who { font: 500 1.2rem var(--font-title); color: var(--purple); }
+  .role { font-size: 0.92rem; color: var(--slate-muted); }
+
+  .faq { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 6vw, 5rem); }
+  .qs { border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; padding: 1.2rem 2rem 1.2rem 0; position: relative; font: 500 1.15rem/1.35 var(--font-title); color: var(--purple); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: 0.25rem; top: 1.1rem; font-size: 1.4rem; color: var(--ultraviolet); }
+  details[open] summary::after { content: '−'; }
+  details p { margin: 0 0 1.3rem; color: var(--slate-muted); max-width: 40rem; }
+
+  .close { background: var(--purple); color: #fff; padding-block: clamp(3rem, 6vw, 4.5rem); }
+  .close-inner { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .close h2 { color: #fff; margin: 0; font-size: clamp(2rem, 4vw, 3rem); }
+
+  @media (max-width: 960px) {
+    .mh-grid, .helps, .faq { grid-template-columns: 1fr; }
+    /* On smaller screens the form comes straight after the intro, with the awards below it */
+    .mh-grid { row-gap: 0; }
+    .mh-copy { display: contents; }
+    .intro { order: 1; margin-top: 2rem; }
+    .proof { order: 2; }
+    .points, .people { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+  @media (max-width: 480px) {
+    .two, .options--row { grid-template-columns: 1fr; }
+    .points { grid-template-columns: 1fr; }
+    .row-go { display: none; }
+    .proof { align-items: flex-start; flex-direction: column; gap: 0.75rem; }
+  }
+</style>
