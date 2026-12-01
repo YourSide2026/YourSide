@@ -22,7 +22,7 @@ export const advisers: Adviser[] = [
     role: 'Mortgage Adviser',
     fspNumber: '738551',
     phone: '027 534 8052',
-    email: null,
+    email: 'dan@yourside.co.nz',
     disclosureUrl: null,
     bio: [
       'My primary goal is to make financing your new home, business, commercial or investment property as easy as possible with the best deal and terms that are on offer in the market place. I’ll work with you and your other professionals to make this process work for you and be an enjoyable experience where you feel in control.',
@@ -38,7 +38,7 @@ export const advisers: Adviser[] = [
     role: 'Mortgage Adviser',
     fspNumber: '526546',
     phone: '027 417 1748',
-    email: null,
+    email: 'jorja@yourside.co.nz',
     disclosureUrl: null,
     bio: [
       'My big focus is you, my customer, and your home buying and residential investment needs. I want you to feel confident and supported throughout your home buying or residential investment journey, or when restructuring your existing lending to unlock future financial aspirations.',
@@ -54,7 +54,7 @@ export const advisers: Adviser[] = [
     role: 'Mortgage Adviser',
     fspNumber: '1001511',
     phone: '027 507 5668',
-    email: null,
+    email: 'callan@yourside.co.nz',
     disclosureUrl: null,
     bio: [
       'With over 24 years’ experience in the banking and finance industry, I am well placed to advise you through the process of buying your first home, subsequent home, investment property, commercial property or establishing a property portfolio.',
@@ -69,7 +69,7 @@ export const advisers: Adviser[] = [
     role: 'Mortgage Adviser',
     fspNumber: '526546',
     phone: '027 304 4410',
-    email: null,
+    email: 'bridie@yourside.co.nz',
     disclosureUrl: null,
     bio: [
       'Hi, I’m Bridie, a Mortgage Adviser with YourSide. I’ve been in the industry coming up to 20 years and love what I do: helping everyday Kiwis make smart, confident decisions about home ownership.',
@@ -95,7 +95,7 @@ export const supportTeam: TeamMember[] = [
     name: 'Chanell',
     role: 'Client Services Manager Team Lead',
     phone: '027 330 0100',
-    email: null,
+    email: 'chanell@yourside.co.nz',
     photo: '/team/chanell-reynolds.webp',
   },
 ];

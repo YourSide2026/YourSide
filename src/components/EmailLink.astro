@@ -1,0 +1,70 @@
+---
+// An email address that opens the visitor's email app when clicked, with a small
+// copy button beside it for people who use webmail (Gmail, Outlook online) and would
+// rather paste it. Copying shows a brief "Copied" tick; no pop-ups, nothing leaves the page.
+// Colours follow the surrounding text, so it works on light and dark backgrounds.
+interface Props {
+  email: string;
+  name?: string; // used for screen-reader labels, e.g. "Copy Dan's email address"
+  class?: string;
+}
+const { email, name, class: className } = Astro.props;
+const label = name ? `Copy ${name}’s email address` : 'Copy email address';
+---
+
+<span class:list={['email-link', className]}>
+  <a href={`mailto:${email}`}>{email}</a>
+  <button type="button" class="copy" data-copy={email} aria-label={label} title="Copy email address">
+    <svg class="i-copy" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 3h11a2 2 0 012 2v11h-2V5H8zM4 7h11a2 2 0 012 2v11a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2zm0 2v11h11V9z" /></svg>
+    <svg class="i-done" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M9.5 16.2L5.3 12l-1.4 1.4 5.6 5.6L21.1 7.4 19.7 6z" /></svg>
+    <span class="copied" role="status"></span>
+  </button>
+</span>
+
+<script>
+  // One listener for every copy button on the page
+  document.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.email-link .copy');
+    if (!btn) return;
+    const text = btn.dataset.copy!;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Older browsers: copy via a hidden text box
+      const ta = Object.assign(document.createElement('textarea'), { value: text });
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    const status = btn.querySelector('.copied')!;
+    btn.classList.add('done');
+    status.textContent = 'Copied';
+    clearTimeout(Number(btn.dataset.t));
+    btn.dataset.t = String(setTimeout(() => { btn.classList.remove('done'); status.textContent = ''; }, 1800));
+    (window as any).dataLayer?.push({ event: 'email_copied', email: text });
+  });
+</script>
+
+<style>
+  .email-link { display: inline-flex; align-items: center; gap: 0.3rem; max-width: 100%; }
+  .email-link a { overflow-wrap: anywhere; }
+  .copy {
+    position: relative; flex: none; display: inline-grid; place-items: center;
+    width: 1.9rem; height: 1.9rem; margin: -0.3rem 0; padding: 0; border: 0; border-radius: 6px;
+    background: none; color: inherit; opacity: 0.6; cursor: pointer; transition: opacity 0.15s, background 0.15s;
+  }
+  .copy:hover, .copy:focus-visible { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
+  .copy:focus-visible { outline: 2px solid var(--ultraviolet); outline-offset: 1px; }
+  .copy svg { grid-area: 1 / 1; }
+  .i-done, .copy.done .i-copy { display: none; }
+  .copy.done .i-done { display: block; }
+  .copy.done { opacity: 1; }
+  .copied {
+    position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%);
+    padding: 0.15rem 0.45rem; border-radius: 4px; background: var(--slate, #222); color: #fff;
+    font-size: 0.72rem; font-weight: 600; white-space: nowrap; pointer-events: none;
+  }
+  .copied:empty { display: none; }
+</style>

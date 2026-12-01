@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ContactForm from '../../components/ContactForm.astro';
+import EmailLink from '../../components/EmailLink.astro';
 import GoogleReviews from '../../components/GoogleReviews.astro';
 import { advisers, telHref, type Adviser } from '../../data/advisers';
 
@@ -30,7 +31,7 @@ const showGaps = import.meta.env.DEV;
             <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" /></svg><a href={telHref(adviser.phone)}>{adviser.phone}</a></li>
           )}
           {adviser.email
-            ? <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 5h18v14H3zm1.8 1.8v.4l7.2 5.3 7.2-5.3v-.4zm14.4 2.6l-7.2 5.2-7.2-5.2v7.8h14.4z" /></svg><a href={`mailto:${adviser.email}`}>{adviser.email}</a></li>
+            ? <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 5h18v14H3zm1.8 1.8v.4l7.2 5.3 7.2-5.3v-.4zm14.4 2.6l-7.2 5.2-7.2-5.2v7.8h14.4z" /></svg><EmailLink email={adviser.email} name={adviser.name} /></li>
             : showGaps && <li class="gap">Email to come</li>}
           {adviser.disclosureUrl
             ? <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6 2h9l5 5v15H6zm8 1.5V8h4.5zM9 12h8v1.5H9zm0 3h8v1.5H9z" /></svg><a href={adviser.disclosureUrl} target="_blank" rel="noopener">Disclosure statement</a></li>
@@ -75,6 +76,9 @@ const showGaps = import.meta.env.DEV;
   .details svg { color: var(--uv-light); flex: none; }
   .details a { color: #fff !important; text-decoration: none; font-weight: 600; }
   .details a:hover { text-decoration: underline; }
+  .details :global(.email-link) { color: #fff; }
+  .details :global(.email-link a) { color: #fff !important; text-decoration: none; font-weight: 600; }
+  .details :global(.email-link a:hover) { text-decoration: underline; }
   .details .title { font-weight: 600; color: var(--uv-light); }
   .details .title span { color: rgb(255 255 255 / 80%); font-weight: 500; }
   .gap { border: 1px dashed rgb(255 255 255 / 40%); border-radius: 6px; padding: 0.2rem 0.6rem; font-size: 0.8rem; color: rgb(255 255 255 / 65%); }

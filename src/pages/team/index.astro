@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import EmailLink from '../../components/EmailLink.astro';
 import { advisers, supportTeam, telHref } from '../../data/advisers';
 ---
 
@@ -26,6 +27,7 @@ import { advisers, supportTeam, telHref } from '../../data/advisers';
               <span class="spec">{a.specialties.join(', ')}</span>
             </a>
             {a.phone && <a class="tel" href={telHref(a.phone)}>{a.phone}</a>}
+            {a.email && <EmailLink class="mail" email={a.email} name={a.name} />}
           </li>
         ))}
       </ul>
@@ -44,7 +46,7 @@ import { advisers, supportTeam, telHref } from '../../data/advisers';
               <h3>{m.name}</h3>
               <span class="role">{m.role}</span>
               {m.phone && <a class="tel" href={telHref(m.phone)}>{m.phone}</a>}
-              {m.email && <a class="tel" href={`mailto:${m.email}`}>{m.email}</a>}
+              {m.email && <EmailLink class="mail" email={m.email} name={m.name} />}
             </li>
           ))}
         </ul>
@@ -72,6 +74,9 @@ import { advisers, supportTeam, telHref } from '../../data/advisers';
   .spec { font-size: 0.92rem; color: var(--slate); margin-top: 0.4rem; }
   .tel { margin-top: 0.5rem; font-weight: 500; color: var(--purple); text-decoration: none; font-variant-numeric: tabular-nums; }
   .tel:hover { color: var(--ultraviolet); }
+  .people :global(.mail) { color: var(--purple); font-size: 0.92rem; }
+  .people :global(.mail a) { color: inherit; text-decoration: none; }
+  .people :global(.mail a:hover) { color: var(--ultraviolet); text-decoration: underline; }
   .support { margin-top: clamp(3.5rem, 7vw, 5.5rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line); }
   .support-title { font-size: clamp(1.6rem, 2.8vw, 2.1rem); }
   .support-intro { color: var(--slate-muted); margin-bottom: 2rem; }
