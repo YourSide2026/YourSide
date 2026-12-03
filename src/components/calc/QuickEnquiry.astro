@@ -50,10 +50,6 @@ const { id, source, button = 'Get my numbers checked', dark = false } = Astro.pr
       <option>Evening</option>
     </select>
   </div>
-  <label class="checkbox">
-    <input type="checkbox" name="consent" value="yes" required />
-    <span>I agree to YourSide contacting me about my enquiry, as set out in the <a href="/privacy/">privacy policy</a>.</span>
-  </label>
   <p class="error" role="alert" data-error hidden></p>
   <button class="btn submit" type="submit" data-nudge-button>{button}</button>
 </form>
@@ -69,7 +65,6 @@ const { id, source, button = 'Get my numbers checked', dark = false } = Astro.pr
       if (!get('name').value.trim()) problems.push('your first name');
       if (!get('phone').value.trim() && !get('email').value.trim()) problems.push('a phone number or email');
       else if (get('email').value.trim() && !get('email').checkValidity()) problems.push('a valid email');
-      if (!get('consent').checked) problems.push('your OK for us to contact you');
       if (problems.length) {
         e.preventDefault();
         error.textContent = `Please add ${problems.join(', ')}.`;

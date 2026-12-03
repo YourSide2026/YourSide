@@ -64,10 +64,8 @@ const icons = [
 
   <div class="wrap legal">
     <p>© {year} {site.name}{site.fspNumber && ` · FSP${site.fspNumber}`}</p>
-    <p>
-      <a href="/disclosure/">Disclosure information</a>
-      <a href="/privacy/">Privacy policy</a>
-    </p>
+    {/* Disclosure and privacy links are hidden until those pages are written:
+        rename src/pages/_disclosure.astro and _privacy.astro (drop the _) and add the links back here. */}
   </div>
 </footer>
 

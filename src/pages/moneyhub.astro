@@ -135,10 +135,6 @@ const faqs = [
               <label for="mh-note">Anything you’d like us to look at? <span class="hint">(optional)</span></label>
               <textarea id="mh-note" name="message" rows="2" placeholder="For example: my fixed rate ends in March"></textarea>
             </div>
-            <label class="checkbox">
-              <input type="checkbox" name="consent" value="yes" required />
-              <span>I agree to YourSide contacting me about my enquiry, as set out in the <a href="/privacy/">privacy policy</a>.</span>
-            </label>
             <p class="error" role="alert" data-error hidden></p>
             <button class="btn submit" type="submit">Request my intro call</button>
             <p class="after">We’ll be in touch within one working day. No paperwork at this stage.</p>
@@ -322,7 +318,6 @@ const faqs = [
     if (!field('name').value.trim()) problems.push('your first name');
     if (!field('phone').value.trim() && !field('email').value.trim()) problems.push('a phone number or email');
     else if (field('email').value.trim() && !field('email').checkValidity()) problems.push('a valid email');
-    if (!field('consent').checked) problems.push('your OK for us to contact you');
     if (problems.length) {
       e.preventDefault();
       error.textContent = `Please add ${problems.join(', ')}.`;

@@ -72,11 +72,6 @@ const { adviser = '', source, heading = 'Get in touch', id = 'contact-form' } = 
     <textarea id={`${id}-message`} name="message" rows="4"></textarea>
   </div>
 
-  <label class="checkbox">
-    <input type="checkbox" name="consent" value="yes" required />
-    <span>I agree to YourSide contacting me about my enquiry, as set out in the <a href="/privacy/">privacy policy</a>.</span>
-  </label>
-
   <button class="btn" type="submit">Send enquiry</button>
 </form>
 
@@ -85,6 +80,6 @@ const { adviser = '', source, heading = 'Get in touch', id = 'contact-form' } = 
   .form-title { font-size: 1.6rem; margin-bottom: 0.25rem; }
   .form-sub { color: var(--slate-muted); margin-bottom: 1.5rem; }
   .row { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
-  .checkbox { margin: 0.5rem 0 1.5rem; }
+  button { margin-top: 0.5rem; }
   button { width: 100%; }
 </style>
