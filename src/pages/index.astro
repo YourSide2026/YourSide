@@ -10,10 +10,33 @@ import { getGuides } from '../lib/guides';
 const latestGuides = (await getGuides()).slice(0, 3);
 import { companyProfile } from '../data/reviews';
 import FestiveOverlay from '../components/FestiveOverlay.astro';
+import { site } from '../data/site';
+
+// Business details Google reads: an office in Wellington that advises clients across NZ.
+// Phone, email and social links are added automatically once they're filled in (src/data/site.ts).
+const sameAs = Object.values(site.social).filter(Boolean);
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'FinancialService',
+  '@id': `${site.url}/#business`,
+  name: site.name,
+  url: `${site.url}/`,
+  logo: `${site.url}/brand/logo-email.png`,
+  image: `${site.url}/brand/logo-email.png`,
+  description: site.description,
+  slogan: site.tagline,
+  address: { '@type': 'PostalAddress', addressLocality: 'Wellington', addressCountry: 'NZ' },
+  areaServed: { '@type': 'Country', name: site.areaServed },
+  knowsAbout: ['Home loans', 'Mortgages', 'First home buyers', 'Refinancing', 'Investment property lending', 'Business lending'],
+  employee: advisers.map((a) => ({ '@type': 'Person', name: a.name, jobTitle: a.role, url: `${site.url}/team/${a.slug}/` })),
+  ...(site.phone && { telephone: site.phone }),
+  ...(site.email && { email: site.email }),
+  ...(sameAs.length && { sameAs }),
+};
 
 // The four core actions across the bottom of the header
 const actions = [
-  { title: 'Talk to an adviser', text: 'Free, no-pressure advice from a Wellington mortgage adviser.', href: '/contact/', cta: 'Get in touch' },
+  { title: 'Talk to an adviser', text: 'Free, no-pressure advice, wherever you are in New Zealand.', href: '/contact/', cta: 'Get in touch' },
   { title: 'How much can I borrow?', text: 'Your rough borrowing power, deposit and repayments in under a minute.', href: '/calculators/how-much-can-i-borrow/', cta: 'Use the calculator' },
   { title: 'Ready to buy your first home?', text: 'Six quick questions to see where you stand and what’s in the way.', href: '/check/ready-to-buy/', cta: 'Take the 60-second check' },
   { title: 'Could you be paying less?', text: 'See whether switching lenders or refixing could save you money.', href: '/calculators/refinance-savings/', cta: 'Check your mortgage' },
@@ -21,6 +44,7 @@ const actions = [
 ---
 
 <Base>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(business)} />
   <!-- Hero: headline, proof, then the four core actions -->
   <section class="hero">
     <svg class="mark" viewBox="0 0 115 94" aria-hidden="true">
@@ -113,8 +137,8 @@ const actions = [
           <p>Self-employed, low deposit or been turned down before? Different lenders see things differently. Talk to us.</p>
         </div>
         <div>
-          <h3>Local to Wellington</h3>
-          <p>We know the Wellington market and we’re happy to meet in person, by phone or online, whichever suits you.</p>
+          <h3>Wherever you are in NZ</h3>
+          <p>We’re based in Wellington and advise clients right across New Zealand. Meet in person, by phone or on video, and sign everything online.</p>
         </div>
       </div>
     </div>

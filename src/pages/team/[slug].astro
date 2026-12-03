@@ -4,6 +4,7 @@ import ContactForm from '../../components/ContactForm.astro';
 import EmailLink from '../../components/EmailLink.astro';
 import GoogleReviews from '../../components/GoogleReviews.astro';
 import { advisers, telHref, type Adviser } from '../../data/advisers';
+import { site } from '../../data/site';
 
 export function getStaticPaths() {
   return advisers.map((adviser) => ({ params: { slug: adviser.slug }, props: { adviser } }));
@@ -13,12 +14,32 @@ const { adviser } = Astro.props as { adviser: Adviser };
 const others = advisers.filter((a) => a.slug !== adviser.slug);
 // While developing, show where missing details will go so they're easy to spot
 const showGaps = import.meta.env.DEV;
+
+// Adviser details Google reads. Only details that are filled in are included.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: adviser.name,
+  jobTitle: adviser.role,
+  url: `${site.url}/team/${adviser.slug}/`,
+  worksFor: { '@type': 'FinancialService', '@id': `${site.url}/#business`, name: site.name, url: `${site.url}/` },
+  workLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Wellington', addressCountry: 'NZ' } },
+  areaServed: { '@type': 'Country', name: site.areaServed },
+  knowsAbout: adviser.specialties,
+  ...(adviser.photo && { image: `${site.url}${adviser.photo}` }),
+  ...(adviser.phone && { telephone: adviser.phone }),
+  ...(adviser.email && { email: adviser.email }),
+  ...(adviser.fspNumber && {
+    identifier: { '@type': 'PropertyValue', propertyID: 'NZ Financial Service Providers Register (FSP)', value: adviser.fspNumber },
+  }),
+};
 ---
 
 <Base
   title={`${adviser.name}, ${adviser.role}`}
-  description={`Talk to ${adviser.name}, a YourSide mortgage adviser in Wellington${adviser.fspNumber ? ` (FSP${adviser.fspNumber})` : ''}. Free, no-obligation home loan advice.`}
+  description={`Talk to ${adviser.name}, a YourSide mortgage adviser based in Wellington, helping clients across New Zealand${adviser.fspNumber ? ` (FSP${adviser.fspNumber})` : ''}. Free, no-obligation home loan advice.`}
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
   <section class="profile-hero dark">
     <div class="wrap hero-grid">
       <div class="id">

@@ -28,7 +28,7 @@ const key = source.toLowerCase().replace(/[^a-z]+/g, '-');
       <span class="faces" aria-hidden="true">
         {advisers.map((a) => a.photo ? <img src={a.photo} alt="" width="40" height="40" /> : <span>{a.name[0]}</span>)}
       </span>
-      <span>{advisers.map((a) => a.name).join(', ').replace(/, ([^,]*)$/, ' & $1')}, Wellington mortgage advisers</span>
+      <span>{advisers.map((a) => a.name).join(', ').replace(/, ([^,]*)$/, ' & $1')}, mortgage advisers helping Kiwis NZ-wide</span>
     </div>
 
     <p class="small-print">Your results are sent with your enquiry, so you won’t need to repeat yourself. We usually reply within one working day, and there’s no credit check.</p>

@@ -5,8 +5,9 @@ export const site = {
   url: 'https://yourside.co.nz',
   tagline: 'Mortgage advice in your corner.',
   description:
-    'YourSide is a Wellington mortgage adviser. We compare lenders and work alongside you to find home, investment and business lending that fits.',
+    'YourSide is a Wellington-based mortgage adviser helping Kiwis right across New Zealand. We compare lenders and work alongside you to find home, investment and business lending that fits.',
   location: 'Wellington, New Zealand',
+  areaServed: 'New Zealand', // where we advise clients (used in the details Google reads)
   phone: null as string | null, // e.g. '04 123 4567'
   email: null as string | null, // e.g. 'hello@yourside.co.nz' (also adds the email icon in the footer)
   fspNumber: null as string | null, // Financial Service Providers Register number

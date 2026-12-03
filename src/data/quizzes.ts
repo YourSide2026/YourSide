@@ -22,7 +22,7 @@ export const quizzes: Quiz[] = [
   {
     slug: 'ready-to-buy',
     metaTitle: 'Are you ready to buy your first home? 60-second check',
-    description: 'Answer six quick questions to see how ready you are to buy your first home, and what might be standing in the way. Free, from Wellington mortgage advisers.',
+    description: 'Answer six quick questions to see how ready you are to buy your first home, and what might be standing in the way. Free, from YourSide’s NZ mortgage advisers.',
     eyebrow: 'First home check',
     headline: 'Are you ready to buy your first home?',
     subhead: 'Six quick questions. Find out where you stand, and what might be standing in the way.',
@@ -98,7 +98,7 @@ export const quizzes: Quiz[] = [
   {
     slug: 'refinance',
     metaTitle: 'Could you be paying less on your mortgage? 60-second check',
-    description: 'Answer five quick questions to see whether reviewing or refinancing your mortgage could save you money. Free, from Wellington mortgage advisers.',
+    description: 'Answer five quick questions to see whether reviewing or refinancing your mortgage could save you money. Free, from YourSide’s NZ mortgage advisers.',
     eyebrow: 'Mortgage health check',
     headline: 'Could you be paying less on your mortgage?',
     subhead: 'Five quick questions to see if a review or a switch could save you money.',

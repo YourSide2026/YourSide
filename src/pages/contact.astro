@@ -5,7 +5,7 @@ import ContactForm from '../components/ContactForm.astro';
 import { advisers } from '../data/advisers';
 ---
 
-<Base title="Contact us" description="Talk to a YourSide mortgage adviser in Wellington. Free, no-obligation advice on home loans, refinancing, investment and business lending.">
+<Base title="Contact a mortgage adviser" description="Talk to a YourSide mortgage adviser. Based in Wellington, advising clients across New Zealand by phone, video or in person. Free, no-obligation home loan advice.">
   <PageHero
     eyebrow="Contact us"
     title="Let’s get you moving forward."
@@ -17,6 +17,16 @@ import { advisers } from '../data/advisers';
       <ContactForm source="Contact page" heading="Send us a message" />
 
       <aside>
+        <div class="card">
+          <h2>Wherever you are in NZ</h2>
+          <p>We’re based in Wellington and advise clients right across New Zealand.</p>
+          <ul class="how">
+            <li>Talk by phone or video call, or meet in person around Wellington</li>
+            <li>Send documents securely and sign everything online</li>
+            <li>The same lenders and the same service, wherever you live</li>
+          </ul>
+        </div>
+
         <div class="card">
           <h2>Talk to a specific adviser</h2>
           <ul>
@@ -36,4 +46,7 @@ import { advisers } from '../data/advisers';
   ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
   li a { font-weight: 600; }
   li span { color: var(--slate-muted); font-size: 0.9rem; margin-left: 0.35rem; }
+  .how { gap: 0.5rem; margin-top: 0.75rem; }
+  .how li { position: relative; padding-left: 1.4rem; font-size: 0.95rem; }
+  .how li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ultraviolet); }
 </style>

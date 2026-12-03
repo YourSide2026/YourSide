@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { title, description = site.description, image = '/og-image.jpg', type = 'website', noindex = false, minimal = false } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Mortgage advisers in Wellington & across NZ`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL(image, site.url).href;
 ---

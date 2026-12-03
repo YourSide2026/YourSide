@@ -8,7 +8,7 @@ export async function GET(context: APIContext) {
   const guides = await getGuides();
   return rss({
     title: `${site.name} guides & insights`,
-    description: 'Mortgage guides and insights from YourSide, Wellington mortgage advisers.',
+    description: 'Mortgage guides and insights for New Zealanders from YourSide.',
     site: context.site ?? site.url,
     items: guides.map((g) => ({
       title: g.data.title,

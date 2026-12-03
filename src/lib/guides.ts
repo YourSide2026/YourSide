@@ -38,5 +38,5 @@ export function authorOf(g: Guide) {
   const a = advisers.find((x) => x.slug === g.data.author);
   return a
     ? { name: a.name, role: a.role, url: `/team/${a.slug}/` }
-    : { name: 'The YourSide team', role: 'Wellington mortgage advisers', url: '/team/' };
+    : { name: 'The YourSide team', role: 'Mortgage advisers, based in Wellington', url: '/team/' };
 }

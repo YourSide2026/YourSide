@@ -12,7 +12,7 @@ const { service } = Astro.props as { service: Service };
 const others = services.filter((s) => s.slug !== service.slug);
 ---
 
-<Base title={service.title} description={service.intro}>
+<Base title={service.seoTitle} description={`${service.intro} Advice from YourSide, based in Wellington and helping clients across New Zealand.`}>
   <PageHero eyebrow="Home loans" title={service.title} intro={service.intro} />
 
   <section class="section">

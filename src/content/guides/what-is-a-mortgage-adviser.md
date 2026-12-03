@@ -82,7 +82,7 @@ Good questions to ask include: *How many lenders do you work with? How are you p
 
 ## Ready to talk?
 
-At YourSide, we’re Wellington mortgage advisers who work for you, not the bank. Wondering whether you’d be better off going straight to your bank? Read [mortgage adviser vs bank: which is better?](/guides/mortgage-adviser-vs-bank/) Or [get in touch](/contact/) for a no-pressure chat.
+At YourSide, we’re Wellington-based mortgage advisers who help Kiwis across New Zealand and work for you, not the bank. Wondering whether you’d be better off going straight to your bank? Read [mortgage adviser vs bank: which is better?](/guides/mortgage-adviser-vs-bank/) Or [get in touch](/contact/) for a no-pressure chat.
 
 ## Frequently asked questions
 
