@@ -1,0 +1,5 @@
+# Netlify response headers.
+# Fonts and brand images never change under the same name, so browsers can keep them for a year
+# instead of re-checking them on every page (which made headings flicker as the font re-applied).
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

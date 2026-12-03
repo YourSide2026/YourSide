@@ -4,10 +4,22 @@
    ========================================================================== */
 
 /* Onest — body font (self-hosted from the brand pack) */
-@font-face { font-family: "Onest"; src: url("/fonts/Onest-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Onest"; src: url("/fonts/Onest-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Onest"; src: url("/fonts/Onest-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Onest"; src: url("/fonts/Onest-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+/* Onest, the brand font. WOFF2 files are a quarter of the size of the original TTFs (originals are in
+   the brand pack). If a font file ever changes, give it a new file name: browsers keep these for a year. */
+@font-face { font-family: "Onest"; src: url("/fonts/Onest-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Onest"; src: url("/fonts/Onest-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Onest"; src: url("/fonts/Onest-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Onest"; src: url("/fonts/Onest-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+/* Stand-in shown for the split second before Onest arrives, sized to take up the same space,
+   so headings don't jump or re-wrap when the real font swaps in. */
+@font-face {
+  font-family: "Onest Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 108.5%;
+  ascent-override: 89.4%;
+  descent-override: 28.1%;
+  line-gap-override: 0%;
+}
 
 :root {
   /* Brand colours */
@@ -27,8 +39,8 @@
   --white: #fff;
 
   /* Fonts — titles use Nagel VF (paid, add it later); Onest is the stand-in */
-  --font-title: "Nagel VF", "Onest", system-ui, sans-serif;
-  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-title: "Nagel VF", "Onest", "Onest Fallback", system-ui, sans-serif;
+  --font-body: "Onest", "Onest Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Design direction: editorial and typographic. Flat colour, hairline rules,
      small radii and no drop shadows. Hierarchy comes from type and space, not boxes. */
