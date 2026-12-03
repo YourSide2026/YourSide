@@ -12,7 +12,6 @@ export type Lender = { name: string; url: string; rates: (number | null)[]; chec
 
 export const rates = {
   collected: data.collected as string | null, // YYYY-MM-DD, the day rates were last collected
-  moneyhubUrl: 'https://www.moneyhub.co.nz/mortgage.html',
   terms: ['Floating', '6 months', '1 year', '18 months', '2 years', '3 years', '4 years', '5 years'],
   lenders: data.lenders as Lender[],
 };
