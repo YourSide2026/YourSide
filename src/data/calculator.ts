@@ -2,16 +2,12 @@
 // These give a rough guide only. Ask your advisers to check them, and update
 // them whenever lending rules or bank test rates change.
 export const calculator = {
-  // Debt-to-income limits (RBNZ): total lending as a multiple of gross income
+  // The borrowing estimate: income before tax times this number (RBNZ debt-to-income limits).
+  // Kept simple on purpose. Some first home buyers can go above 6x with some lenders.
   dti: { ownerOccupier: 6, investor: 7 },
 
   // Minimum deposit for standard lending (RBNZ loan-to-value rules)
   minDeposit: { ownerOccupier: 0.2, investor: 0.3 },
-
-  // Banks check you could still afford repayments at a higher "test" rate
-  testRate: 0.07,
-  // Share of gross income that can go on mortgage repayments at the test rate
-  maxRepaymentShare: 0.38,
 
   // Example interest rate for the repayment estimate (people can change it on the page)
   exampleRate: 0.05,

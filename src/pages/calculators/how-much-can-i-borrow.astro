@@ -71,25 +71,24 @@ import { calculator } from '../../data/calculator';
   </div>
 
   <Fragment slot="note">
-    This calculator gives a rough guide only and isn’t a loan offer or financial advice. It assumes a
-    {calculator.loanTermYears}-year loan, debt-to-income limits of {calculator.dti.ownerOccupier}× income
-    ({calculator.dti.investor}× for investment property), and that you could afford repayments at a
-    {(calculator.testRate * 100).toFixed(1)}% test rate. It doesn’t include living costs, other debts,
-    dependants or credit card limits, which all affect what a lender will offer.
+    This calculator gives a rough guide only and isn’t a loan offer or financial advice. It caps borrowing at
+    {calculator.dti.ownerOccupier}× your income before tax ({calculator.dti.investor}× for investment property),
+    in line with the Reserve Bank’s debt-to-income limits, and works out repayments over a
+    {calculator.loanTermYears}-year loan. Every lender works out affordability differently: living costs,
+    other debts, dependants and credit card limits can all mean a lender offers less, while some lenders
+    can offer more in some situations. That’s why it pays to compare.
   </Fragment>
 </CalcPage>
 
 <script>
   import {
-    $, money, parse, roundTo, repayment, maxLoanFor, formatMoneyInputs, prefill, saveShared,
+    $, money, parse, roundTo, repayment, formatMoneyInputs, prefill, saveShared,
     setSummary, setNudge, trackUsage,
   } from '../../scripts/calc';
 
   type Config = {
     dti: { ownerOccupier: number; investor: number };
     minDeposit: { ownerOccupier: number; investor: number };
-    testRate: number;
-    maxRepaymentShare: number;
     loanTermYears: number;
   };
 
@@ -128,9 +127,8 @@ import { calculator } from '../../data/calculator';
     const equity = isRefi ? price - second : second;
     const depositPct = price > 0 ? equity / price : 0;
 
-    const dtiLimit = income * (isInvestor ? cfg.dti.investor : cfg.dti.ownerOccupier);
-    const serviceLimit = maxLoanFor((income / 12) * cfg.maxRepaymentShare, cfg.testRate, cfg.loanTermYears);
-    const borrow = roundTo(Math.max(0, Math.min(dtiLimit, serviceLimit)), 5000);
+    // Simple cap: income times the debt-to-income limit (6x to live in, 7x for investment)
+    const borrow = roundTo(Math.max(0, income * (isInvestor ? cfg.dti.investor : cfg.dti.ownerOccupier)), 5000);
     const monthly = repayment(loan, rate, cfg.loanTermYears);
     const minDep = isInvestor ? cfg.minDeposit.investor : cfg.minDeposit.ownerOccupier;
     const gap = loan - borrow;
