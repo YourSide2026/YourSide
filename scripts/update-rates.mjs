@@ -62,7 +62,8 @@ const LENDERS = [
     find: [
       new RegExp(String.raw`Choices Floating \(Residential Base Rate\) ${n}% p\.a\.`),
       ...['6 months', '1 year', '18 months', '2 years', '3 years', '4 years', '5 years'].map(
-        (t) => new RegExp(String.raw`${n}% p\.a\. ${t} - special`),
+        // Since 3 Dec 2026 Westpac shows one fixed table (it used to label these "- special")
+        (t) => new RegExp(String.raw`${n}% p\.a\. ${t}(?: - special)?\b`),
       ),
     ],
   },
