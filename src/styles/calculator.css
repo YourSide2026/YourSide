@@ -4,7 +4,11 @@
 
 .calc fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; }
 .calc legend { margin-bottom: 0.6rem; }
-.calc .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.calc .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.75rem; }
+/* Side-by-side fields share rows (label, box, hint), so the boxes line up even when one label
+   wraps onto two lines. The label sits at the bottom of its row, right above its box. */
+.calc .row2 > .field { grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+.calc .row2 > .field > label { align-self: end; }
 @media (max-width: 480px) { .calc .row2 { grid-template-columns: 1fr; } }
 
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
