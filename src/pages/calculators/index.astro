@@ -4,11 +4,13 @@ import QuickEnquiry from '../../components/calc/QuickEnquiry.astro';
 import { tools, toolUrl } from '../../data/tools';
 import { site } from '../../data/site';
 
+// Each goal is also a link (e.g. /calculators/#first-home), so it can be shared or bookmarked
+// and still works if JavaScript is off.
 const starts = [
-  { value: 'first', label: 'Buying my first home' },
-  { value: 'moving', label: 'Moving home' },
-  { value: 'refinance', label: 'Refinancing' },
-  { value: 'investing', label: 'Investing' },
+  { value: 'first', anchor: 'first-home', label: 'Buying my first home' },
+  { value: 'moving', anchor: 'moving-home', label: 'Moving home' },
+  { value: 'refinance', anchor: 'refinancing', label: 'Refinancing' },
+  { value: 'investing', anchor: 'investing', label: 'Investing' },
 ];
 
 const schema = {
@@ -31,24 +33,34 @@ const schema = {
       <h1>Get a feel for your numbers.</h1>
       <p class="lede">Free, quick tools to help you plan. No sign-up and no credit check. When you’re ready, an adviser can check your numbers against real lenders.</p>
 
-      <fieldset class="start">
-        <legend>What are you working towards?</legend>
+      <nav class="start" aria-labelledby="start-title">
+        <p class="start-title" id="start-title">What are you working towards?</p>
+        <p class="start-hint">Choose one and we’ll take you to the calculators that matter most for you, in the order to use them.</p>
         <div class="start-options">
           {starts.map((s) => (
-            <label><input type="radio" name="start" value={s.value} /><span>{s.label}</span></label>
+            <a class="goal" href={`#${s.anchor}`} data-goal={s.value}>{s.label}</a>
           ))}
         </div>
-      </fieldset>
+      </nav>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <p class="tip" data-tip aria-live="polite">Pick what you’re working towards above and we’ll suggest where to start, or choose any calculator below.</p>
+      {starts.map((s) => <span class="anchor" id={s.anchor} />)}
+      <div class="why" data-why tabindex="-1" aria-live="polite">
+        <h2 class="why-title" data-why-title>Not sure where to start?</h2>
+        <p class="tip" data-tip>Pick what you’re working towards above and we’ll put these calculators in the order that suits you, or choose any calculator below.</p>
+        <p class="why-how" data-why-how hidden>
+          Different goals raise different questions, so we’ve put the calculators in the order most people in your
+          situation find useful and numbered the steps. The others are still here if you want them.
+          <button type="button" class="reset" data-reset>Show all calculators</button>
+        </p>
+      </div>
       <div class="tools" data-tools>
         {tools.map((t, i) => (
           <a class="tool" href={toolUrl(t.slug)} data-for={t.for.join(' ')} style={`--order:${i}`}>
-            <span class="badge" data-badge hidden>Start here</span>
+            <span class="badge" data-badge hidden></span>
             <span class="name">{t.name}</span>
             <h2>{t.title}</h2>
             <p>{t.blurb}</p>
@@ -91,33 +103,89 @@ const schema = {
     investing: ['how-much-can-i-borrow', 'mortgage-repayments', 'upfront-costs', 'refinance-savings', 'deposit-kiwisaver'],
   };
 
+  const titles: Record<string, string> = {
+    first: 'Suggested for buying your first home',
+    moving: 'Suggested for moving home',
+    refinance: 'Suggested for refinancing',
+    investing: 'Suggested for investing',
+  };
+  const anchors: Record<string, string> = { 'first-home': 'first', 'moving-home': 'moving', refinancing: 'refinance', investing: 'investing' };
+
   const cards = [...document.querySelectorAll<HTMLAnchorElement>('[data-tools] .tool')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-goal]')];
+  const why = document.querySelector<HTMLElement>('[data-why]')!;
+  const title = document.querySelector<HTMLElement>('[data-why-title]')!;
   const tip = document.querySelector<HTMLElement>('[data-tip]')!;
+  const how = document.querySelector<HTMLElement>('[data-why-how]')!;
+  const defaults = { title: title.textContent!, tip: tip.textContent! };
+  const slugOf = (card: HTMLAnchorElement) => card.getAttribute('href')!.split('/').filter(Boolean).pop()!;
 
   function choose(goal: string) {
+    title.textContent = titles[goal];
     tip.textContent = tips[goal];
+    how.hidden = false;
     const list = order[goal];
+    let step = 0;
     cards.forEach((card) => {
-      const slug = card.getAttribute('href')!.split('/').filter(Boolean).pop()!;
-      const pos = list.indexOf(slug);
+      const pos = list.indexOf(slugOf(card));
+      const relevant = card.dataset.for!.split(' ').includes(goal);
       card.style.setProperty('--order', String(pos));
-      card.classList.toggle('dim', !card.dataset.for!.split(' ').includes(goal));
-      card.querySelector<HTMLElement>('[data-badge]')!.hidden = pos !== 0;
+      card.classList.toggle('dim', !relevant);
+      const badge = card.querySelector<HTMLElement>('[data-badge]')!;
+      badge.hidden = !relevant;
     });
+    // Number the suggested calculators in the order they appear
+    cards
+      .filter((c) => !c.classList.contains('dim'))
+      .sort((x, y) => list.indexOf(slugOf(x)) - list.indexOf(slugOf(y)))
+      .forEach((card) => {
+        step += 1;
+        card.querySelector<HTMLElement>('[data-badge]')!.textContent = step === 1 ? 'Step 1 · Start here' : `Step ${step}`;
+      });
+    links.forEach((l) => (l.dataset.goal === goal ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
     sessionStorage.setItem('yourside-goal', goal);
   }
 
-  document.querySelectorAll<HTMLInputElement>('input[name="start"]').forEach((input) =>
-    input.addEventListener('change', () => {
-      choose(input.value);
-      track('calculator_hub_goal', { goal: input.value });
+  function reset() {
+    title.textContent = defaults.title;
+    tip.textContent = defaults.tip;
+    how.hidden = true;
+    cards.forEach((card, i) => {
+      card.style.setProperty('--order', String(i));
+      card.classList.remove('dim');
+      card.querySelector<HTMLElement>('[data-badge]')!.hidden = true;
+    });
+    links.forEach((l) => l.removeAttribute('aria-current'));
+    sessionStorage.removeItem('yourside-goal');
+  }
+
+  function scrollToCalculators() {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    why.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    why.focus({ preventScroll: true });
+  }
+
+  links.forEach((link) =>
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const goal = link.dataset.goal!;
+      choose(goal);
+      history.replaceState(null, '', link.hash);
+      scrollToCalculators();
+      track('calculator_hub_goal', { goal });
     }),
   );
-  const saved = sessionStorage.getItem('yourside-goal');
-  if (saved && tips[saved]) {
-    document.querySelector<HTMLInputElement>(`input[name="start"][value="${saved}"]`)!.checked = true;
-    choose(saved);
-  }
+
+  document.querySelector('[data-reset]')!.addEventListener('click', () => {
+    reset();
+    history.replaceState(null, '', location.pathname);
+  });
+
+  // Arriving on a shared link like /calculators/#first-home, or going back/forward
+  const fromHash = () => anchors[location.hash.slice(1)];
+  addEventListener('hashchange', () => (fromHash() ? choose(fromHash()) : reset()));
+  const saved = fromHash() ?? sessionStorage.getItem('yourside-goal');
+  if (saved && tips[saved]) choose(saved);
 </script>
 
 <style>
@@ -127,20 +195,30 @@ const schema = {
   .crumbs a:hover { color: var(--ultraviolet); }
   .lede { max-width: 40rem; font-size: 1.2rem; color: var(--slate-muted); }
 
-  .start { border: 0; padding: 0; margin: 2.25rem 0 0; }
-  .start legend { font-weight: 500; margin-bottom: 0.9rem; font-size: 1.05rem; color: var(--purple); }
+  .start { margin: 2.25rem 0 0; }
+  .start-title { font-weight: 500; margin-bottom: 0.3rem; font-size: 1.05rem; color: var(--purple); }
+  .start-hint { color: var(--slate-muted); margin-bottom: 0.9rem; max-width: 40rem; }
   .start-options { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .start label { position: relative; cursor: pointer; }
-  .start input { position: absolute; opacity: 0; }
-  .start span {
-    display: block; padding: 0.75rem 1.15rem; border-radius: var(--radius-sm); font-weight: 500;
+  .goal {
+    display: block; padding: 0.75rem 1.15rem; border-radius: var(--radius-sm); font-weight: 500; text-decoration: none;
     border: 1px solid var(--purple); color: var(--purple); background: transparent; transition: background 0.15s, color 0.15s;
   }
-  .start label:hover span { background: #fff; }
-  .start input:checked + span { background: var(--purple); color: #fff; }
-  .start input:focus-visible + span { outline: 3px solid var(--ultraviolet); outline-offset: 2px; }
+  .goal:hover { background: #fff; color: var(--purple); }
+  .goal[aria-current='true'] { background: var(--purple); color: #fff; }
+  .goal:focus-visible { outline: 3px solid var(--ultraviolet); outline-offset: 2px; }
 
-  .tip { font-size: 1.1rem; color: var(--purple); margin-bottom: 2rem; max-width: 46rem; }
+  /* Clears the sticky header when jumping down to the calculators */
+  .anchor, .why { scroll-margin-top: 110px; }
+  .anchor { display: block; }
+  .why { margin-bottom: 2rem; max-width: 46rem; outline: none; }
+  .why-title { font-size: clamp(1.35rem, 2.2vw, 1.6rem); margin-bottom: 0.5rem; }
+  .tip { font-size: 1.1rem; color: var(--purple); }
+  .why-how { color: var(--slate-muted); margin-top: 0.75rem; }
+  .reset {
+    background: none; border: 0; padding: 0; font: inherit; font-weight: 500; color: var(--purple); cursor: pointer;
+    text-decoration: underline; text-decoration-color: var(--ultraviolet); text-underline-offset: 4px; margin-left: 0.25rem;
+  }
+  .reset:hover { color: var(--ultraviolet); }
   .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
   .tool {
     order: var(--order); position: relative; display: flex; flex-direction: column; text-decoration: none;
