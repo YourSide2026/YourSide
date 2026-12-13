@@ -1,11 +1,11 @@
 {
-  "collected": "2026-12-07",
+  "collected": "2026-12-14",
   "lenders": [
     {
       "name": "ANZ",
       "url": "https://www.anz.co.nz/rates-fees-agreements/home-loans/",
       "rates": [
-        6.29,
+        6.54,
         4.79,
         4.99,
         5.29,
@@ -14,7 +14,7 @@
         5.65,
         5.75
       ],
-      "checked": "2026-12-07"
+      "checked": "2026-12-14"
     },
     {
       "name": "ASB",
@@ -44,7 +44,7 @@
         5.65,
         5.75
       ],
-      "checked": "2026-12-07"
+      "checked": "2026-12-14"
     },
     {
       "name": "Westpac",
@@ -65,7 +65,7 @@
       "name": "Kiwibank",
       "url": "https://www.kiwibank.co.nz/personal-banking/home-loans/rates-and-fees/",
       "rates": [
-        6.25,
+        6.5,
         4.79,
         4.99,
         null,
@@ -74,7 +74,7 @@
         5.75,
         5.85
       ],
-      "checked": "2026-12-07"
+      "checked": "2026-12-14"
     },
     {
       "name": "Co-operative Bank",
@@ -89,7 +89,7 @@
         5.75,
         5.85
       ],
-      "checked": "2026-12-07"
+      "checked": "2026-12-14"
     },
     {
       "name": "SBS Bank",
