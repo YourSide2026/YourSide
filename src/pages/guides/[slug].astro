@@ -163,7 +163,7 @@ const schema = [
           <ShareLinks url={pageUrl} title={data.title} />
         </div>
 
-        <NewsletterForm id="nl-article" source={`Article: ${data.title}`} />
+        {site.newsletter && <NewsletterForm id="nl-article" source={`Article: ${data.title}`} />}
 
         {recent.length > 0 && (
           <div class="side-block">

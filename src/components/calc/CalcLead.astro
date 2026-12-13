@@ -3,6 +3,7 @@
 // a short enquiry form, and an email-only option for people not ready to talk.
 import QuickEnquiry from './QuickEnquiry.astro';
 import { advisers } from '../../data/advisers';
+import { site } from '../../data/site';
 
 interface Props {
   source: string;
@@ -56,19 +57,23 @@ const key = source.toLowerCase().replace(/[^a-z]+/g, '-');
           <input id={`er-${key}-email`} type="email" name="email" placeholder="Your email address" autocomplete="email" required />
           <button class="btn btn--ghost" type="submit">Send</button>
         </div>
-        <label class="checkbox small">
-          <input type="checkbox" name="newsletter" value="yes" />
-          <span>Also send me the monthly YourSide newsletter</span>
-        </label>
+        {site.newsletter && (
+          <label class="checkbox small">
+            <input type="checkbox" name="newsletter" value="yes" />
+            <span>Also send me the monthly YourSide newsletter</span>
+          </label>
+        )}
       </form>
     </details>
   </div>
 </section>
 
 <script>
-  import { track } from '../../scripts/calc';
+  import { recordOnArrival } from '../../scripts/leads';
   document.querySelectorAll<HTMLFormElement>('[data-email-results]').forEach((f) =>
-    f.addEventListener('submit', () => track('lead_submitted', { form: 'email-results' })),
+    f.addEventListener('submit', () =>
+      recordOnArrival('lead_submitted', { form: 'email-results', source: (f.elements.namedItem('source') as HTMLInputElement).value }),
+    ),
   );
 </script>
 
