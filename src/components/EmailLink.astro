@@ -43,7 +43,7 @@ const label = name ? `Copy ${name}’s email address` : 'Copy email address';
     status.textContent = 'Copied';
     clearTimeout(Number(btn.dataset.t));
     btn.dataset.t = String(setTimeout(() => { btn.classList.remove('done'); status.textContent = ''; }, 1800));
-    (window as any).dataLayer?.push({ event: 'email_copied', email: text });
+    (window as any).dataLayer?.push({ event: 'email_copied' }); // no address: keeps personal details out of analytics
   });
 </script>
 
