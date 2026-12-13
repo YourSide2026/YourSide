@@ -10,6 +10,10 @@ export const site = {
   // Google Tag Manager container. Google Analytics and other marketing tags are set up inside
   // GTM (tagmanager.google.com), not in the site code. Only loads on the live site.
   gtmId: 'GTM-TSFPGTBS' as string | null,
+  // Newsletter sign-up forms (guides pages, and the tick box on "Email me my results").
+  // Paused until there's a mailing tool connected and a newsletter going out. Set to true to
+  // bring them all back, including their newsletter_signup tracking.
+  newsletter: false,
   areaServed: 'New Zealand', // where we advise clients (used in the details Google reads)
   phone: null as string | null, // e.g. '04 123 4567'
   email: null as string | null, // e.g. 'hello@yourside.co.nz' (also adds the email icon in the footer)

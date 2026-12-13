@@ -55,7 +55,7 @@ const { id, source, button = 'Get my numbers checked', dark = false } = Astro.pr
 </form>
 
 <script>
-  import { track } from '../../scripts/calc';
+  import { recordOnArrival } from '../../scripts/leads';
 
   document.querySelectorAll<HTMLFormElement>('[data-quick-enquiry]').forEach((form) => {
     const error = form.querySelector<HTMLElement>('[data-error]')!;
@@ -71,7 +71,7 @@ const { id, source, button = 'Get my numbers checked', dark = false } = Astro.pr
         error.hidden = false;
         return;
       }
-      track('lead_submitted', { form: 'quick-enquiry', source: (get('source') as HTMLInputElement).value });
+      recordOnArrival('lead_submitted', { form: 'quick-enquiry', source: (get('source') as HTMLInputElement).value });
     });
   });
 </script>

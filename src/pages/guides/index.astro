@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import GuideCard from '../../components/guides/GuideCard.astro';
 import NewsletterForm from '../../components/guides/NewsletterForm.astro';
+import { site } from '../../data/site';
 import { getCategory } from '../../data/categories';
 import {
   getGuides, getFeatured, guideUrl, topicUrl, activeTopics, readingTime, formatDate, authorOf,
@@ -130,7 +131,7 @@ const PAGE_SIZE = 9;
           <span>Got a question a guide can’t answer? We’re happy to help, with no pressure.</span>
         </a>
       </div>
-      <NewsletterForm id="nl-guides" source="Guides page" variant="band" />
+      {site.newsletter && <NewsletterForm id="nl-guides" source="Guides page" variant="band" />}
     </div>
   </section>
 

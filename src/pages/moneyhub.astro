@@ -241,6 +241,7 @@ const faqs = [
 
 <script>
   import { track } from '../scripts/calc';
+  import { recordOnArrival } from '../scripts/leads';
 
   const form = document.querySelector<HTMLFormElement>('[data-intro]')!;
   const card = form.closest<HTMLElement>('.intro')!;
@@ -325,7 +326,12 @@ const faqs = [
       return;
     }
     const topic = form.querySelector<HTMLInputElement>('input[name="topic"]:checked');
-    track('lead_submitted', { form: 'moneyhub-intro', topic: topic?.dataset.key ?? 'none', utm_content: params.get('utm_content') ?? '' });
+    recordOnArrival('lead_submitted', {
+      form: 'moneyhub-intro',
+      source: 'MoneyHub landing page',
+      topic: topic?.dataset.key ?? 'none',
+      utm_content: params.get('utm_content') ?? '',
+    });
   });
 </script>
 

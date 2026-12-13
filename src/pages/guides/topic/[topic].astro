@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import CtaBand from '../../../components/CtaBand.astro';
 import GuideCard from '../../../components/guides/GuideCard.astro';
 import NewsletterForm from '../../../components/guides/NewsletterForm.astro';
+import { site } from '../../../data/site';
 import { getGuides, activeTopics, topicsOf, topicUrl } from '../../../lib/guides';
 
 // One page per topic that has at least one article (empty pages are bad for SEO)
@@ -44,11 +45,13 @@ const { topic, topics, guides } = Astro.props;
     </div>
   </section>
 
-  <section class="section section--tint">
-    <div class="wrap">
-      <NewsletterForm id="nl-topic" source={`Topic: ${topic.name}`} variant="band" />
-    </div>
-  </section>
+  {site.newsletter && (
+    <section class="section section--tint">
+      <div class="wrap">
+        <NewsletterForm id="nl-topic" source={`Topic: ${topic.name}`} variant="band" />
+      </div>
+    </section>
+  )}
 
   <CtaBand />
 </Base>

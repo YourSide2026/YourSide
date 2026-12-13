@@ -13,6 +13,12 @@ import PageHero from '../components/PageHero.astro';
   </PageHero>
 </Base>
 
+<script>
+  // Records the lead or sign-up from the form that brought the visitor here (see scripts/leads.ts)
+  import { sendPending } from '../scripts/leads';
+  sendPending();
+</script>
+
 <style>
   .back { margin-top: 2rem; }
 </style>

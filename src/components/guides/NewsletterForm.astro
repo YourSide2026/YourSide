@@ -1,5 +1,7 @@
 ---
 // Newsletter sign-up. Uses Netlify Forms (form name "newsletter"); every copy must keep the same fields.
+// Shows nothing while the newsletter is paused (site.newsletter in src/data/site.ts).
+import { site } from '../../data/site';
 interface Props {
   id: string;
   source: string;
@@ -8,6 +10,7 @@ interface Props {
 const { id, source, variant = 'card' } = Astro.props;
 ---
 
+{site.newsletter && (
 <div class:list={['newsletter', variant]}>
   <div class="copy">
     <span class="eyebrow">Newsletter</span>
@@ -20,6 +23,7 @@ const { id, source, variant = 'card' } = Astro.props;
     action="/subscribed/"
     data-netlify="true"
     netlify-honeypot="bot-field"
+    data-newsletter
   >
     <input type="hidden" name="form-name" value="newsletter" />
     <input type="hidden" name="source" value={source} />
@@ -32,6 +36,19 @@ const { id, source, variant = 'card' } = Astro.props;
     <p class="fine">Unsubscribe any time.</p>
   </form>
 </div>
+)}
+
+<script>
+  import { recordOnArrival } from '../../scripts/leads';
+
+  // Tracked separately from leads: a sign-up isn't an enquiry
+  document.querySelectorAll<HTMLFormElement>('[data-newsletter]').forEach((form) =>
+    form.addEventListener('submit', () => {
+      const source = (form.elements.namedItem('source') as HTMLInputElement).value;
+      recordOnArrival('newsletter_signup', { source });
+    }),
+  );
+</script>
 
 <style>
   .newsletter { border-radius: var(--radius); }
