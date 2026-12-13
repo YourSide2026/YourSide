@@ -93,18 +93,16 @@ export function setNudge(n: Nudge) {
 }
 
 /* ---------- Measuring ----------
-   Sends events to whichever analytics tool is added later (Plausible, Google Analytics / Tag Manager).
-   Does nothing until one is installed. */
+   Sends events to Google Tag Manager's data layer. Google Analytics picks them up through tags
+   set up in GTM, so they're only sent one way and never counted twice.
+   Does nothing where GTM isn't loaded (local testing, Netlify previews).
+   Never put names, email addresses, phone numbers or calculator figures in an event. */
 declare global {
   interface Window {
-    plausible?: (event: string, opts?: { props?: Record<string, string | number> }) => void;
-    gtag?: (...args: unknown[]) => void;
     dataLayer?: unknown[];
   }
 }
 export function track(event: string, props: Record<string, string | number> = {}) {
-  window.plausible?.(event, { props });
-  window.gtag?.('event', event, props);
   window.dataLayer?.push({ event, ...props });
 }
 
