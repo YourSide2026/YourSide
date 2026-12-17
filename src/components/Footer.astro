@@ -64,9 +64,15 @@ const icons = [
 
   <div class="wrap legal">
     <p>© {year} {site.name}{site.fspNumber && ` · FSP${site.fspNumber}`}</p>
-    <p><a href="/disclosure/">Disclosure statement</a></p>
-    {/* Privacy link is hidden until that page is written:
-        rename src/pages/_privacy.astro (drop the _) and add the link back here. */}
+    {/* All three link to the disclosure page for now. When a privacy policy is written, rename
+        src/pages/_privacy.astro (drop the _) and point "Security & privacy" at /privacy/. */}
+    <nav class="legal-links" aria-label="Legal">
+      <a href="/disclosure/">Disclosure statement</a>
+      <span aria-hidden="true">/</span>
+      <a href="/disclosure/#complaints">Complaints</a>
+      <span aria-hidden="true">/</span>
+      <a href="/disclosure/">Security &amp; privacy</a>
+    </nav>
   </div>
 </footer>
 
@@ -99,4 +105,6 @@ const icons = [
   }
   .legal p { margin: 0; }
   .legal a + a { margin-left: 1.25rem; }
+  .legal-links { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .legal-links a + span, .legal-links span + a { margin-left: 0; }
 </style>
