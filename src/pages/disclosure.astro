@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<Base
+  title="Mortgage disclosure statement"
+  description="Licensing, duties, fees and commission, conflicts of interest and complaints information for YourSide mortgage advice."
+>
+  <PageHero eyebrow="Legal" title="Mortgage disclosure statement" />
+  <section class="section">
+    <div class="wrap prose">
+      <p class="lead">
+        Please read the information below. It explains the advice we can give, the products we have available, our
+        financial advisers, and our duties and obligations.
+      </p>
+
+      <h2>Licensing information</h2>
+      <p>
+        YourSide is authorised to provide financial advice under a licence issued by the Financial Markets Authority
+        in the name of NZ Financial Services Group Limited (FSP286965).
+      </p>
+
+      <h2>Scope of this disclosure</h2>
+      <p>
+        This document sets out information about YourSide, as required by the Financial Markets Conduct Regulations
+        2014.
+      </p>
+      <p>
+        Each of our advisers also has their own Disclosure Guide. These aren’t published on our website. Your adviser
+        will give you theirs when you engage them for advice, or you can ask for it at any time.
+      </p>
+
+      <h2>Conflicts of interest</h2>
+      <p>
+        To make sure our financial advisers put your interests ahead of their own, we follow an advice process that
+        bases every recommendation on your own goals and circumstances.
+      </p>
+      <p>
+        All our financial advisers must tell you about any actual or potential conflict of interest that could
+        reasonably be expected to influence the advice they give you.
+      </p>
+
+      <h2>Our duties</h2>
+      <p>
+        YourSide and its financial advisers have duties under the Financial Markets Conduct Act 2013 about the way we
+        give advice. We must:
+      </p>
+      <ul>
+        <li>give priority to your interests</li>
+        <li>exercise care, diligence and skill</li>
+        <li>
+          meet the standards of competence, knowledge and skill set by the Code of Professional Conduct for Financial
+          Advice Services
+        </li>
+        <li>
+          meet the standards of ethical behaviour, conduct and client care set by the Code of Professional Conduct for
+          Financial Advice Services.
+        </li>
+      </ul>
+
+      <h2>Fees and commission</h2>
+      <p>
+        Our financial advisers usually receive commission from the lender for the advice they give. This can be an
+        upfront payment, an ongoing trail payment, or both. In most cases you won’t be charged a fee. If a fee does
+        apply, your adviser will discuss it with you before giving advice, and it will be set out in their Disclosure
+        Guide. Your adviser’s Disclosure Guide also gives more detail about commissions and any other fees.
+      </p>
+
+      <h2>Complaints and dispute resolution</h2>
+      <p>
+        If you have a complaint about the advice or service you’ve received from a YourSide financial adviser, you can
+        raise it with them directly. Your adviser’s Disclosure Guide explains how.
+      </p>
+      <p>
+        Please tell us what your complaint is about and how you would like it resolved. We aim to acknowledge your
+        complaint within 24 hours. We will then record it in our complaints register and investigate it.
+      </p>
+      <p>We aim to respond within 7 working days. If we need more time, we’ll let you know.</p>
+      <p>
+        If we can’t agree on a resolution, you can refer your complaint to our external dispute resolution scheme. It
+        is independent, free for you to use, and will help us resolve things with you.
+      </p>
+      <div class="contact-box">
+        <p><strong>Financial Services Complaints Ltd (FSCL) – A Financial Ombudsman Service</strong></p>
+        <p>Phone: <a href="tel:0800347257">0800 347 257</a></p>
+        <p>Email: <a href="mailto:complaints@fscl.org.nz">complaints@fscl.org.nz</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .prose { max-width: 760px; }
+  .prose h2 { margin-top: 2.25rem; }
+  .prose ul { padding-left: 1.25rem; }
+  .prose li { margin-bottom: 0.4rem; }
+  .lead { font-size: 1.1rem; }
+  .contact-box {
+    margin-top: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius);
+    background: var(--uv-50);
+  }
+  .contact-box p { margin: 0.25rem 0; }
+</style>
