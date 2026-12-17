@@ -1,7 +1,9 @@
 ---
 // One contact form used everywhere on the site.
-// Netlify Forms collects submissions (no server needed). Every copy of the
-// form has the same fields so Netlify records them all under "contact".
+// Netlify Forms collects submissions (no server needed). Most copies are recorded under
+// "contact". Each adviser's page uses its own name ("contact-dan" and so on) so Netlify can
+// email that adviser as well as admin@ (set up in Netlify → Forms → Form notifications).
+// Every copy has the same fields.
 import { advisers } from '../data/advisers';
 import { services } from '../data/services';
 
@@ -10,16 +12,17 @@ interface Props {
   source: string; // which page the enquiry came from
   heading?: string;
   id?: string;
+  formName?: string; // Netlify form name; defaults to "contact"
 }
 
-const { adviser = '', source, heading = 'Get in touch', id = 'contact-form' } = Astro.props;
+const { adviser = '', source, heading = 'Get in touch', id = 'contact-form', formName = 'contact' } = Astro.props;
 ---
 
 <form
   id={id}
   class="contact-form card"
   data-contact-form
-  name="contact"
+  name={formName}
   method="POST"
   action="/thank-you/"
   data-netlify="true"
@@ -28,7 +31,7 @@ const { adviser = '', source, heading = 'Get in touch', id = 'contact-form' } = 
   <h2 class="form-title">{heading}</h2>
   <p class="form-sub">Free, no-obligation advice. We’ll get back to you within one working day.</p>
 
-  <input type="hidden" name="form-name" value="contact" />
+  <input type="hidden" name="form-name" value={formName} />
   <input type="hidden" name="source" value={source} />
   <input type="hidden" name="calculator_summary" value="" data-calc-summary />
   <p class="visually-hidden">
