@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-14",
+  "collected": "2026-12-21",
   "lenders": [
     {
       "name": "ANZ",
@@ -14,7 +14,7 @@
         5.65,
         5.75
       ],
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     {
       "name": "ASB",
@@ -44,7 +44,7 @@
         5.65,
         5.75
       ],
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     {
       "name": "Westpac",
@@ -74,13 +74,13 @@
         5.75,
         5.85
       ],
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     {
       "name": "Co-operative Bank",
       "url": "https://www.co-operativebank.co.nz/rates",
       "rates": [
-        5.69,
+        5.99,
         4.89,
         4.99,
         5.35,
@@ -89,13 +89,13 @@
         5.75,
         5.85
       ],
-      "checked": "2026-12-14"
+      "checked": "2026-12-21"
     },
     {
       "name": "SBS Bank",
       "url": "https://www.sbsbank.co.nz/rates",
       "rates": [
-        6.34,
+        6.59,
         4.79,
         4.99,
         5.29,
@@ -104,7 +104,7 @@
         5.65,
         5.75
       ],
-      "checked": "2026-12-07"
+      "checked": "2026-12-21"
     },
     {
       "name": "TSB",
